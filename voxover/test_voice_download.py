@@ -82,6 +82,13 @@ class VoiceDownloadTests(unittest.TestCase):
         for preview, workflow in [(None, 'design'), ({'source': 'clone_reference'}, 'design')]:
             self.assertFalse(app.design_download_visibility(preview, workflow, False)['visible'])
 
+    def test_all_manual_download_links_have_startup_delegation(self):
+        config = app.build_ui().get_config_file()
+        handlers = [d for d in config['dependencies']
+                    if any(target[1] == 'load' for target in d['targets'])
+                    and d.get('js') == app.ui_asset_text('voice-download.js')]
+        self.assertEqual(len(handlers), 1, 'WAV/ZIP and dynamic Audio links need the shared handler before any voice save')
+        self.assertEqual(handlers[0]['inputs'], [])
     def test_both_voice_files_trigger_download_from_the_returned_file(self):
         config = app.build_ui().get_config_file()
         for label in ['Designed voice (.pt)', 'New preview voice (.pt)']:

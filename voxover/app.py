@@ -1519,6 +1519,7 @@ def build_ui():
         bind_busy_action(confirm,None,[folder_kind,folder_path],[output_folder,voice_folder,storage_status,folder_dialog,folder_note],'Use this folder','Saving folder...',4,adapter=commit_storage_submission)
         cancel_folder.click(lambda:gr.update(visible=False),outputs=folder_dialog,api_name=False,queue=False)
         app.load(fn=None, js=ui_asset_text('seed-randomizer.js').replace('// SEED_HELPERS', ui_asset_text('clip-seeds.js')))
+        app.load(fn=None, js=ui_asset_text('voice-download.js'))
         app.load(fn=None, js=ui_asset_text('seed-help.js'))
         app.load(fn=None, js=ui_asset_text('number-wheel.js'))
         app.load(fn=None, js=ui_asset_text('generation-guard.js'))
